@@ -1,81 +1,107 @@
-# Smart Parking System
-
-A Final Year Project that combines IoT, computer vision, and Web Development to revolutionise traditional parking with automation and real-time monitoring.
-
----
-
-## 🎯 Project Goal
-
-To solve urban parking challenges by building a **Smart Parking System** that:
-- Detects vehicle presence using IR sensors
-- Automates gate control via servo motor
-- Uses **ESP32** for real-time communication
-- Recognises number plates with **OpenCV**
-- Provides a secure and user-friendly web dashboard for booking and management
-
----
-
-## 📷 System Overview Diagram
-
-You can read the full article on: 
-- [Linkedin Link](https://www.linkedin.com/pulse/how-i-built-smart-parking-system-esp32-fastapi-mm-salman-faris-owfgc/?trackingId=wQ4cEASHSXyV88D9k0bERg%3D%3D)
-- [Medium Link](https://medium.com/@mmsalmanfaris/how-i-built-a-smart-parking-system-with-esp32-and-fastapi-b2c1bcafcb2e)
-
-![image](https://github.com/user-attachments/assets/459a7844-18c9-4959-b004-1b0fc84c6a8c)
 
 
----
+# Smart Parking System — Hack4Delhi Entry
 
-## 🛠️ Tech Stack
+This repository contains the Smart Parking System project — an end-to-end solution combining IoT, computer vision, and web technologies to build an automated parking management platform. We're submitting this project to Hack4Delhi.
 
-| Layer       | Technology Used                 |
-|-------------|----------------------------------|
-| **Frontend** | React.js, Tailwind CSS, Flowbite |
-| **Backend**  | FastAPI, Pydantic, JWT, Axios   |
-| **Database** | Firebase (Firestore + Storage)  |
-| **IoT**      | ESP32, IR Sensors, SG90 Servo, 16x2 Display    |
-| **Vision**    | OCR + OpenCV (Number Plate Detection) |
-| **Communication** | HTTP via REST APIs (ESP32 ↔ Backend) |
+Team Hackers:
+- Anumaan Whig
+- Arnav Gupta
+- Riya Mehdiratta
+- Aryan Goel
+- Bhavesh Bhardwaj
 
----
+Hackathon: Hack4Delhi
 
-## 🔑 Key Features
+Short description
+-----------------
+Smart Parking System automates vehicle detection and gate control, provides license-plate recognition, and offers a web dashboard for users and admins to manage bookings, view analytics, and receive alerts.
 
-- 🚗 **Automated Gate Control**  
-- 🎯 **Real-time Slot Detection with IR Sensors**  
-- 🔐 **Secure Login and Booking with JWT Auth**  
-- 🎥 **Computer Vision for License Plate Recognition**  
-- 📊 **Admin Dashboard with Analytics, Alerts & Device Management**  
-- 📁 **Exportable Reports (CSV & PDF)**  
-- 🌐 **Cloud Firestore Integration**
+Why this is for Hack4Delhi
+-------------------------
+- Solves an urban mobility pain point (parking scarcity and management).
+- Uses low-cost IoT (ESP32 + IR sensors) for edge detection and automation.
+- Integrates computer vision for real-world automation (license plate recognition).
+- Cloud-backed web dashboard for real-time monitoring and analytics.
 
----
+Highlights / Key Features
+-------------------------
+- Automated gate control and real-time slot monitoring via ESP32 and IR sensors.
+- License plate detection using OpenCV + OCR to assist automated access and logging.
+- FastAPI backend with JWT-based authentication and REST APIs consumed by the frontend and ESP32 devices.
+- React frontend with booking flow, admin dashboard, device management and alerts.
+- Firebase (Firestore + Storage) for data persistence and media.
 
-## 📸 Demo Screenshots
+Repository structure (high level)
+--------------------------------
+- backend/        — FastAPI app, services, routers, models, and scheduler jobs
+- frontend/       — React app (UI, pages, components)
+- detection/      — CV scripts and detection pipeline
+- iot/            — ESP32/Arduino sketches and firmware
 
-| User Application |
-|----------|
-| ![User View](https://github.com/user-attachments/assets/394b6f40-e1f2-41ba-b116-4740ddbae41e)|
+Quick start (developer)
+-----------------------
+1. Clone this repository:
 
- | Admin Dashboard |
-|------------------|
- | ![Admin View](https://github.com/user-attachments/assets/14d50750-8c19-44b5-b40f-c46f00bbf16b) |
+	 git clone <your-fork-or-this-repo-url>
 
+2. Backend (server)
 
----
+	 - Create a Python 3.10+ virtual environment and activate it.
+	 - Install dependencies:
 
-## 🔌 IoT Setup
+		 pip install -r backend/requirements.txt
 
-- ESP32 handles all sensor data, servo control, and communication with the backend.
-- IR sensors monitor slot occupancy.
-- Number plate detected using camera + OpenCV.
-- ESP32 connects to the backend via mobile hotspot or Wi-Fi (configurable).
+	 - Configure Firebase credentials: place your Firebase admin JSON in `backend/` (example present in repo: `final-project-5c102-firebase-adminsdk-fbsvc-db3f030fd6.json`).
 
-![image](https://github.com/user-attachments/assets/111e7e14-b622-48c8-b6a7-e7461f266f11)
+	 - Run the backend:
 
+		 python backend/main.py
 
-## Conclusion
-This smart parking system merges the power of IoT, computer vision, and web development to tackle real-world challenges. It’s scalable and secure, and solves a common urban problem with automation and innovation.
+3. Frontend
 
-Let’s connect on [LinkedIn](https://www.linkedin.com/in/mmsalmanfaris/) if you're hiring or have feedback!
+	 - From `frontend/`, install npm packages and run the dev server (requires Node 16+):
+
+		 cd frontend
+		 npm install
+		 npm run dev
+
+4. ESP32 / IoT
+
+	 - Flash the ESP32 code in `iot/` to your device, update Wi-Fi and backend API endpoint settings in the sketch, and power the board.
+
+Notes
+-----
+- There are sample environment/config files in `backend/config/`.
+- The repo includes demo images and references used in the original project.
+
+How we tested (smoke tests)
+---------------------------
+- Local backend + frontend run to validate API and UI flows.
+- ESP32 connected via hotspot to confirm sensor readings and API posts.
+- Detection scripts run on sample images to validate OCR and plate detection.
+
+Demo & Links
+------------
+- Original article & demos: (kept for reference) 
+	- https://www.linkedin.com/pulse/how-i-built-smart-parking-system-esp32-fastapi-mm-salman-faris-owfgc/
+	- https://medium.com/@mmsalmanfaris/how-i-built-a-smart-parking-system-with-esp32-and-fastapi-b2c1bcafcb2e
+
+Contribution
+------------
+This repo is open for improvement. If you want to contribute:
+
+1. Fork the repo.
+2. Create a branch: git checkout -b feature/your-feature
+3. Make changes and open a pull request explaining your changes.
+
+Contact
+-------
+For questions and collaboration, reach out to the team members listed above.
+
+License
+-------
+This project is provided for Hack4Delhi submission and demo purposes. Please contact the team for licensing or reuse.
+
+Good luck to all Hack4Delhi teams — we look forward to the showcase!
 
